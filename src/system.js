@@ -1,87 +1,105 @@
-// Where to Look · Maya's fictional meeting signs.
-// Message-bearing shapes are fixed by the choices; the seed changes the hills.
+// WHERE TO LOOK — a fictional rule-based message system for Maya.
+// The palette and layered page are a contemporary response to Deccani painting;
+// this is not a historical reconstruction or a real secure communication system.
 export function draw(pen, p, chance, page) {
-  const left = page.margin, top = page.margin;
-  const w = page.width - 2 * left, h = page.height - 2 * top;
-  const X = n => left + n * w, Y = n => top + n * h;
-  const line = (a,b,c,d) => pen.line(X(a), Y(b), X(c), Y(d));
-  const poly = points => pen.polyline(points.map(([a,b]) => [X(a), Y(b)]));
-  pen.stroke(p.ink).weight(p.pen).fill('none');
-
-  // A double frame and a quiet band of repeated border marks.
-  pen.rect(left, top, w, h);
-  pen.rect(left + 5, top + 5, w - 10, h - 10);
-  for (let i = 0; i < 27; i++) {
-    const q = 0.045 + i * 0.035;
-    line(q, 0.025, q + 0.009, 0.034);
-    line(q, 0.975, q + 0.009, 0.966);
+  const l = page.margin, t = page.margin, w = page.width - 2*l, h = page.height - 2*t;
+  const X = x => l + x*w, Y = y => t + y*h;
+  const outline = p.finish === 'Outline guide';
+  const ink = '#40322d', paper = '#f5ebd7';
+  const col = c => outline ? 'none' : c;
+  function style(fill, width=0.45, stroke=ink) { pen.stroke(stroke).weight(width).fill(col(fill)); }
+  function line(x1,y1,x2,y2) { pen.fill('none').line(X(x1),Y(y1),X(x2),Y(y2)); }
+  function shape(points, fill, width=0.45) {
+    style(fill,width); pen.polyline(points.map(([x,y]) => [X(x),Y(y)]), true);
   }
+  function path(points) { pen.fill('none').polyline(points.map(([x,y]) => [X(x),Y(y)])); }
+  function box(x,y,a,b,fill,width=0.45) { style(fill,width); pen.rect(X(x),Y(y),a*w,b*h); }
+  function circ(x,y,r,fill) { style(fill); pen.circle(X(x),Y(y),r*w); }
 
-  // Landscape lines vary smoothly with the seed. Their limits keep all
-  // marks within the frame and leave the signs unchanged.
-  function hill(base, row, amplitude) {
-    const points = [];
-    for (let i = 0; i <= 100; i++) {
-      const t = 0.02 + 0.96 * i / 100;
-      points.push([t, base + (chance.noise(t * 4, row) - 0.5) * amplitude]);
+  // Painted frame and sky, built with opaque shapes, suitable for colour SVG/PNG.
+  box(0,0,1,1,'#9c4939',0.7);
+  box(0.025,0.025,0.95,0.95,'#d2a45f');
+  box(0.045,0.045,0.91,0.91,'#b9c4b5');
+  style('none',0.35);
+  for(let i=0;i<24;i++) {
+    let q=0.06+i*0.038;
+    line(q,0.013,q+0.012,0.013);
+    line(q,0.987,q+0.012,0.987);
+  }
+  // Seed changes the silhouette of the hills and foreground marks only.
+  function hill(base, row, amp, fill) {
+    const points=[];
+    for(let i=0;i<=72;i++) {
+      let x=0.045+0.91*i/72;
+      points.push([x,base+(chance.noise(x*3.8,row)-0.5)*amp]);
     }
-    poly(points);
+    points.push([0.955,0.955],[0.045,0.955]);
+    shape(points,fill,0.35);
   }
-  hill(0.62, 1.2, 0.075);
-  hill(0.70, 2.4, 0.09);
-  hill(0.78, 3.6, 0.085);
-  hill(0.86, 5.1, 0.065);
-  hill(0.93, 6.4, 0.045);
+  hill(0.57,1.7,0.08,'#c5ad83');
+  hill(0.66,3.3,0.09,'#8d9a79');
+  hill(0.77,5.0,0.085,'#b88464');
+  hill(0.86,6.2,0.07,'#d6b27b');
 
-  // Hilltop fort: terraces, ramparts, battlements and a gate.
-  poly([[0.34,0.63],[0.37,0.59],[0.63,0.59],[0.67,0.63]]);
-  poly([[0.38,0.59],[0.38,0.55],[0.62,0.55],[0.62,0.59]]);
-  line(0.38,0.57,0.62,0.57);
-  for (let i = 0; i < 8; i++) {
-    const a = 0.382 + i * 0.030;
-    poly([[a,0.55],[a,0.542],[a+0.014,0.542],[a+0.014,0.55]]);
+  // Fort: geometric terraces and fine ink details, not a reconstruction.
+  shape([[0.28,0.635],[0.34,0.55],[0.66,0.55],[0.72,0.635]],'#946f59');
+  box(0.335,0.49,0.33,0.075,'#b47b5b');
+  box(0.37,0.46,0.26,0.035,'#d2a475');
+  for(let i=0;i<9;i++) box(0.338+i*0.036,0.48,0.018,0.014,'#b47b5b',0.3);
+  shape([[0.475,0.565],[0.475,0.52],[0.485,0.51],[0.515,0.51],[0.525,0.52],[0.525,0.565]],'#51443d');
+  style('none',0.35);
+  line(0.335,0.535,0.665,0.535);
+  for(let i=0;i<7;i++) line(0.31+i*0.06,0.615,0.33+i*0.06,0.595);
+
+  // Three clearly separated route lines immediately below the fort.
+  // Straight means safe; a repeated stepped wave means unsafe.
+  style('none',1.0);
+  for(let n=0;n<3;n++) {
+    let base=0.675+n*0.014;
+    if(p.route === 'Safe') line(0.32,base,0.68,base);
+    else {
+      const pts=[];
+      for(let i=0;i<=36;i++) pts.push([0.32+i*0.01,base+(i===0||i===36?0:(i%2?0.004:-0.004))]);
+      path(pts);
+    }
   }
-  poly([[0.47,0.59],[0.47,0.567],[0.48,0.558],[0.52,0.558],[0.53,0.567],[0.53,0.59]]);
-  line(0.50,0.56,0.50,0.59);
-  for (let i = 0; i < 7; i++) {
-    const a = 0.37 + i * 0.043;
-    line(a,0.615,a+0.018,0.603);
+  // Uncoded background texture; does not touch the route sign.
+  style('none',0.3);
+  for(let i=0;i<55;i++) {
+    let a=chance.range(0.07,0.92), b=chance.range(0.79,0.93);
+    line(a,b,a+chance.range(0.006,0.018),b-0.003);
   }
 
-  // Small ink strokes give the hills texture without encoding the message.
-  for (let i = 0; i < 70; i++) {
-    const a = chance.range(0.05, 0.93);
-    const b = chance.range(0.81, 0.94);
-    const length = chance.range(0.008, 0.026);
-    line(a, b, a + length, b - 0.004);
+  // The two large birds identify the people; small companions are placed
+  // outside each pair so the main birds' facing direction stays legible.
+  function bird(cx,cy,d,s,fill) {
+    const pts=[[-0.039,0.006],[-0.02,0],[-0.006,-0.012],[0.014,-0.012],
+      [0.026,-0.005],[0.030,0],[0.013,0.009],[-0.015,0.011],[-0.039,0.006]];
+    shape(pts.map(([a,b])=>[cx+d*a*s,cy+b*s]),fill,0.45);
+    style('none',0.42); line(cx+d*0.03*s,cy,cx+d*0.040*s,cy+0.002*s);
+    line(cx-d*0.035*s,cy+0.006*s,cx-d*0.052*s,cy+0.014*s);
+    path([[cx-d*0.014*s,cy+0.002*s],[cx+d*0.003*s,cy+0.004*s],[cx+d*0.012*s,cy-0.003*s]]);
+    style(ink,0.25); pen.circle(X(cx+d*0.018*s),Y(cy-0.008*s),0.55);
   }
+  const meet = p.meeting === 'Meet';
+  bird(0.35,0.265,meet?1:-1,1,'#eee1c6');
+  bird(0.65,0.265,meet?-1:1,1,'#eee1c6');
+  if(meet && (p.partners === 'Left person' || p.partners === 'Both')) bird(0.245,0.285,1,0.60,'#d6a658');
+  if(meet && (p.partners === 'Right person' || p.partners === 'Both')) bird(0.755,0.285,-1,0.60,'#d6a658');
 
-  // The birds are always drawn in the same positions: only their
-  // orientation encodes whether Maya wants the recipient to meet.
-  function bird(cx, cy, direction) {
-    const d = direction;
-    poly([[cx-d*0.045,cy+0.008],[cx-d*0.025,cy+0.002],
-      [cx-d*0.012,cy-0.013],[cx+d*0.012,cy-0.014],
-      [cx+d*0.024,cy-0.008],[cx+d*0.029,cy],
-      [cx+d*0.012,cy+0.010],[cx-d*0.016,cy+0.013],
-      [cx-d*0.045,cy+0.008]]);
-    line(cx+d*0.029,cy-0.002,cx+d*0.040,cy+0.001);
-    poly([[cx-d*0.02,cy+0.003],[cx,cy+0.004],[cx+d*0.012,cy-0.004]]);
-    pen.circle(X(cx+d*0.018),Y(cy-0.009),0.65);
-    line(cx-d*0.035,cy+0.008,cx-d*0.060,cy+0.020);
-  }
-  const meeting = p.meeting === 'Meet';
-  bird(0.35, 0.28, meeting ? 1 : -1);
-  bird(0.65, 0.28, meeting ? -1 : 1);
+  if(meet) {
+    // Draw the sun first, so the pair of lines remain visible across midday.
+    const sunY = p.time === 'Morning' ? 0.355 : p.time === 'Midday' ? 0.400 : 0.447;
+    if(p.time === 'Night') {
+      // A genuine crescent silhouette in both colour and outline modes.
+      const cx=X(0.5), cy=Y(0.40), r=w*0.027;
+      style('#e4c984',0.6);
+      pen.path(`M ${cx} ${cy-r} A ${r} ${r} 0 1 0 ${cx} ${cy+r} A ${r*0.65} ${r} 0 0 1 ${cx} ${cy-r} Z`);
+    } else circ(0.5,sunY,0.027,'#e4c984');
+    style('none',0.8); line(0.405,0.391,0.595,0.391); line(0.405,0.409,0.595,0.409);
 
-  // Time and location are omitted when the instruction is not to meet.
-  if (meeting) {
-    line(0.40,0.385,0.60,0.385);
-    line(0.40,0.397,0.60,0.397);
-    const circleY = p.time === 'Before sunset' ? 0.352 : 0.430;
-    pen.circle(X(0.5), Y(circleY), w * 0.025);
-    const markX = p.place === 'First location' ? 0.19 : 0.81;
-    line(markX,0.905,markX,0.928);
-    line(markX-0.009,0.928,markX+0.009,0.928);
+    // Keep the previously agreed location code: a small marker at left or right.
+    const q=p.place === 'First location'?0.16:0.84;
+    style('none',0.75); line(q,0.91,q,0.935); line(q-0.012,0.935,q+0.012,0.935);
   }
 }
