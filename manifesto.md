@@ -1,23 +1,23 @@
 # Manifesto
 
-Days 4-5. 150 words or fewer, in the identity's voice.
+Days 4–5. 150 words or fewer, in the identity's voice.
 
-I carry what cannot be said aloud.
+I paint what cannot be said aloud.
 
-A message comes to me inside the fort. I carry it to a trusted person beyond its walls.
+A message reaches me. I break it into marks and let it disappear into the painting.
 
-I place it in a painting or a verse. A bird turns towards the fort. A flower is missing from the border.
+Red means danger. Yellow asks for caution. Tan holds steady. Green says it is safe.
 
-The person waiting for the message knows where to look. Everyone else sees a painting or a poem.
+Lines cross. Pigment gathers and fades. Numbers and symbols appear, then blend into the surface.
 
-I will not make a puzzle that asks to be solved.
+I don't want my paintings to announce that they carry a secret. They should still feel like artworks to someone who doesn't know the message is there.
 
 My rules:
 
-- The work must remain a painting or a poem when the code is unknown.
-- Each message must follow rules agreed upon by its sender and receiver.
-- The secret must never appear in plain words on the work that carries it.
+- The background is black.
+- Colour carries the situation; the message stays hidden.
+- Every message changes the marks.
+- Every seed makes a different composition.
+- The secret never appears in plain words.
 
-A mark becomes a message when two people agree on what it means.
-
-Look closely. The painting is for everyone; the message is for someone who knows where to look.
+The painting is for everyone who sees it. The message is for the person waiting for it.
