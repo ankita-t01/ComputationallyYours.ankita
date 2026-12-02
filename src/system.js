@@ -16,10 +16,20 @@ export function draw(pen, p, chance, page) {
   function box(x,y,a,b,fill,width=0.45) { style(fill,width); pen.rect(X(x),Y(y),a*w,b*h); }
   function circ(x,y,r,fill) { style(fill); pen.circle(X(x),Y(y),r*w); }
 
+  // The seed selects a coordinated palette as well as the hill shapes.
+  // Colour never carries a message, so it cannot change the code.
+  const palettes = [
+    ['#9c4939','#d2a45f','#b9c4b5','#c5ad83','#8d9a79','#b88464','#d6b27b'],
+    ['#664c52','#c99472','#aab8c0','#d1af91','#9b806f','#866c65','#c8a883'],
+    ['#7a4a38','#dfba76','#bac7a6','#cda578','#6d8c76','#ae735a','#d7bb85'],
+    ['#3e5d60','#bc936d','#c9bfa8','#b59b80','#778e87','#a37970','#d0ab7f'],
+    ['#7d5153','#caab7a','#b6b2c2','#d0ad9b','#879274','#a76c60','#dbb785']
+  ];
+  const palette = chance.pick(palettes);
   // Painted frame and sky, built with opaque shapes, suitable for colour SVG/PNG.
-  box(0,0,1,1,'#9c4939',0.7);
-  box(0.025,0.025,0.95,0.95,'#d2a45f');
-  box(0.045,0.045,0.91,0.91,'#b9c4b5');
+  box(0,0,1,1,palette[0],0.7);
+  box(0.025,0.025,0.95,0.95,palette[1]);
+  box(0.045,0.045,0.91,0.91,palette[2]);
   style('none',0.35);
   for(let i=0;i<24;i++) {
     let q=0.06+i*0.038;
@@ -36,10 +46,10 @@ export function draw(pen, p, chance, page) {
     points.push([0.955,0.955],[0.045,0.955]);
     shape(points,fill,0.35);
   }
-  hill(0.57,1.7,0.08,'#c5ad83');
-  hill(0.66,3.3,0.09,'#8d9a79');
-  hill(0.77,5.0,0.085,'#b88464');
-  hill(0.86,6.2,0.07,'#d6b27b');
+  hill(0.57,1.7,0.14,palette[3]);
+  hill(0.66,3.3,0.16,palette[4]);
+  hill(0.77,5.0,0.15,palette[5]);
+  hill(0.86,6.2,0.12,palette[6]);
 
   // Fort: geometric terraces and fine ink details, not a reconstruction.
   shape([[0.28,0.635],[0.34,0.55],[0.66,0.55],[0.72,0.635]],'#946f59');
@@ -103,3 +113,4 @@ export function draw(pen, p, chance, page) {
     style('none',0.75); line(q,0.91,q,0.935); line(q-0.012,0.935,q+0.012,0.935);
   }
 }
+
