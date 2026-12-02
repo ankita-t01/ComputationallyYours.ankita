@@ -1,80 +1,82 @@
-# Identity · Maya, messenger in verse
+# Identity · Maya, painter of concealed signals
 
 Day 3. Filled in from the identity worksheet.
 
 ## A · The condition
 
-**The condition.** The need to carry information discreetly across political conflicts in seventeenth-century Maharashtra. A message could pass through many hands before reaching its intended reader. Maya’s work asks how a painting or poem might carry information without announcing that it contains a secret.
+**The condition.** In late-1980s India, people were developing ways to represent Indian scripts on computers. I am interested in how information can change form and still carry meaning. Maya's work starts with the need to pass sensitive information discreetly and asks whether an abstract painting could hold a message without showing it in plain words.
 
-**Who lives inside it.** People entrusted with sensitive news. Messengers who travel between a fort and the settlements around it. Families who wait for news from someone away. People whose safety depends on knowing when to speak and when to remain silent.
+**Who lives inside it.** Maya, the contacts who give her information, and the intended recipient at RAW. Someone else might see the painting as it passes between them, but they would not necessarily know that it carries a message.
 
 **Three pieces of evidence.**
 
-- Chhatrapati Shivaji Maharaj made Raigad Fort his capital in 1674. His coronation took place there on 6 June of that year. ([Government of India, Press Information Bureau](https://www.pib.gov.in/FeaturesDeatils.aspx?ModuleId=2&NoteId=153371&lang=2&reg=48))
-- A collection of historical letters relating to Shivaji includes letters addressed to him or his father Shahji, letters written by secretaries, and manuscript reports from courts and camps. ([*Historical Letters Relating to Shivaji*, hosted by IGNCA](https://ignca.gov.in/Asi_data/35126.pdf))
-- The *Nujum al-Ulum*, an illustrated manuscript produced in Bijapur in 1570, is an early dated example of Deccani manuscript painting. It comes from a different court and an earlier period than Maya’s setting, but offers a starting point for researching the wider region’s visual traditions. ([Salar Jung Museum, *Women in Deccani Painting*](https://artsandculture.google.com/story/women-in-deccani-painting-salar-jung-museum/KwXBj1uyVCU9Ag?hl=en))
+- ISCII is a character encoding for Indian scripts. It was developed during 1986–88 and adopted as a standard in 1991. ([C-DAC, ISCII](https://cdac.gov.in/index.aspx?id=print_page&print=mc_s_iscii))
+- [FOLIO by Matt DesLauriers](https://verse.works/series/folio-by-matt-deslauriers) is a generative drawing system inspired by visual poetry and early computer art. It helps me think about how rules and language can lead to different visual outputs, although it was made much later than Maya's time.
+- My visual references include layered geometric marks, dense parallel lines and a textured artwork with vertical trails on black. These help me explore how the work can feel like a painting while containing coded fragments.
 
-Maya and her particular code are fictional. These sources ground her world in a historical place, surviving correspondence and regional artwork; they do not establish that messages were hidden in paintings in the way she uses them.
+Maya, her relationship with RAW and her method are fictional. ISCII is a way to encode text, not a secret cipher. I am using it as an inspiration for her imagined system, not claiming that she uses a real historical RAW method.
 
 ## B · The displacement
 
-**Coordinates moved:** role and time.
+**Coordinates moved:** time, role and practice.
 
-**Where she stands.** A messenger and spy connected to Raigad in seventeenth-century Maharashtra. She travels between a contact inside the fort and a trusted ally outside it, carrying messages hidden in paintings and poetry.
+**Where she stands.** Maya is an artist in India in the late 1980s. In my fictional story, she makes abstract paintings that carry sensitive messages for an intended recipient at RAW.
 
-**What can be seen from there.** A message has more than one audience. The person it is meant for may notice a missing flower or an unusual line of verse. Someone else may see only a gift, a picture or a poem. Maya has to think about what each person will notice, including the people she hopes will notice nothing.
+**What can be seen from there.** The same painting can be seen by different people in different ways. A viewer might notice colour, texture and marks. A recipient who knows the agreed system would look for information within those marks.
 
 ## C · The facts
 
-**Name, and why.** Maya. The name gives her a distinct identity. Its association with illusion suits a person whose work can be read in more than one way. I still need to research how I want to use that association in her historical setting.
+**Name, and why.** Maya. I chose the name because its association with illusion feels right for someone whose artwork has a meaning beneath what is immediately visible.
 
-**Origin.** Maya grew up near Raigad among people who travelled between the fort and nearby settlements. She learned to observe small changes in the landscape and to pay attention to the things people left unsaid. Her connection to the fort eventually brought her work as a messenger.
+**Origin.** Maya is an Indian artist working in the late 1980s. I still need to develop where she grew up and how she became connected to her contacts, without presenting that imagined story as fact.
 
-**Practice.** She receives a short message from a trusted contact and translates it into details within a painting or a verse. She carries the work to its recipient, who knows how to read it. After delivery, the same painting can remain in view as an ordinary object.
+**Practice.** Maya begins with a short message and uses a set of rules to influence the marks in an abstract painting. She chooses a colour family for the situation, then builds layers of paint-like texture, lines and small fragments of numbers and symbols.
 
-**Tools and materials.** Paper, ink, brushes and pigments; handwritten verses; folded letters; and a small collection of agreed signs. The precise materials Maya would have had access to need further historical research.
+**Tools and materials.** Brushes, pigments, paper and notes for her imagined practice; a computer and generative code for my present-day interpretation of her work. I still need to research what tools would have been available to her at the time.
 
 **Lineage to research.**
 
-- Painting and decorative traditions associated with seventeenth-century Maharashtra.
-- Marathi poetry and written correspondence from the period.
-- Examples of hidden messages in art or writing, considered carefully for their time and place.
+- ISCII and Indian-script computing in the 1980s.
+- Indian abstract painting and experimental print or computer art.
+- How artists have used text, marks and systems in abstract work.
 
 ## D · Attention
 
-**What she attends to.** The distance between two birds. A flower missing from a border. A word repeated where it does not need to be. The order in which a person reads an image. Whether the painting looks ordinary enough to be carried.
+**What she attends to.** The pressure and direction of a mark. Where lines meet or break. How colour feels against black. The difference between a symbol that blends into a painting and one that draws too much attention.
 
-**What she refuses.** A code so obvious that it invites someone to solve it. Symbols whose meanings are explained on the surface of the work. Details included only because they look historical. A painting that sacrifices its appearance as a believable object for the sake of the secret.
+**What she refuses.** Figures, landscapes or literal spy imagery. A message written out plainly. A painting that looks only like a screen full of code. Symbols added without a reason.
 
-**What she would build.** A collection of paintings that can each be read in two ways: as an image by anyone who sees it, and as a message by the person who knows what to look for.
+**What she would build.** A series of abstract paintings with black backgrounds and layered textures. Vertical trails, horizontal and parallel lines, and small fragments such as 1010 or ^)(>? can appear within each work. Each seed changes the composition.
 
 ## E · Beliefs and rules
 
 **Three beliefs.**
 
-- A message is safest when people do not realise there is a message.
-- A small detail can carry more than an explanation written plainly.
-- Trust depends on what the sender and receiver agree to notice.
+- A painting can hold meaning without explaining everything to its viewer.
+- A mark can become a signal when a sender and recipient agree on a system.
+- The artwork still needs to be interesting even if its message stays hidden.
 
 **Three rules.**
 
-- Because the message must remain hidden, the work must still read as a painting when the code is unknown.
-- Because the receiver needs to understand it, each message must follow a consistent set of agreed rules.
-- Because Maya cannot control who sees the work, the painting must never display the secret message as plain text.
+- Every work must read as an abstract artwork, with a black background.
+- Colour shows the situation: red for danger, warm tan for steady, olive green (#BAB86C) for safe and yellow for caution.
+- The message must influence the marks and must not appear as plain text.
+
+Different seeds should produce different compositions. The current prototype uses a fictional message to influence marks, but it does not yet have a way to recover that message from the image. I need to design and test a consistent decoding method if I want the recipient in Maya's story to actually read it.
 
 ## F · The distance
 
-**What is shared.** An interest in artwork, poetry and the way images can communicate without explaining everything. The experience of noticing that a small detail can change how something feels or what it means.
+**What is shared.** I am interested in abstract art, hidden meanings and how colour and texture can change the way a work feels.
 
-**Where we differ.** Maya lives in a time of political conflict and carries messages whose consequences are part of her daily life. I am designing her from the present and can explore her world through research and imagination. What is a creative experiment for me would be a responsibility and a risk for her.
+**Where we differ.** Maya is a fictional artist working with sensitive information in the 1980s. I am a student designing her practice from the present. My prototype is a creative exploration, while the responsibility in her story is imagined to be much more serious.
 
-**What has to be found out.** What kinds of paper, pigments and visual traditions were available around Raigad in her period. How messages were carried. Who travelled between the fort and surrounding settlements, and what forms of poetry or correspondence they used.
+**What has to be found out.** More about ISCII's development, the materials and technologies available to artists in India in the 1980s, and how to build a clear encoding and decoding system without making the artwork too literal.
 
 ## G · Pair interview
 
-**To complete with a partner.** Ask someone to question Maya’s story and rules. Why would she be allowed to carry a painting? How does the receiver know which details to read? What happens if someone intercepts it?
+**To complete with a partner.** Ask someone to question Maya's story and rules. Does the work still feel like an artwork? How would the intended recipient know what to read? What could the colour reveal to someone else?
 
-Record the partner’s actual questions and doubts here after the conversation.
+Record the partner's actual questions and doubts here after the conversation.
 
 ## H · Interlocutor
 
@@ -82,10 +84,10 @@ The five computational metaphors, the one kept, and what the agent got wrong are
 
 ## Tests of substance
 
-- [ ] It answers to a real condition I can point to with evidence. *The sources establish the setting; I still need evidence about the risks and practices of carrying information.*
-- [ ] Someone familiar with the history and culture of Maharashtra could encounter it without feeling that the setting has been treated carelessly.
-- [x] Its position shows something I could not see from my own: how an ordinary object can protect a message.
+- [ ] It answers to a real condition I can point to with evidence. *I have a starting source for ISCII, but need more research about the period and context.*
+- [ ] Someone familiar with Indian computing and art of the 1980s could encounter it without feeling that the setting has been treated carelessly.
+- [x] Its position shows something I could not see from my own: how an abstract artwork might carry information for a specific person.
 - [x] Its name is a name.
 - [x] It is not me with a new name, and I can say where we differ.
 - [x] Its rules could become constraints in code next week.
-- [ ] Its concerns will still matter after I graduate: I can explain why secrecy, trust and the interpretation of images remain relevant.
+- [ ] Its concerns will still matter after I graduate: I need to explain more clearly why secrecy, trust and interpretation matter beyond this project.
