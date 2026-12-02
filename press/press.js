@@ -45,12 +45,15 @@ function control(p) {
   wrap.innerHTML = html;
   var inputs = wrap.querySelectorAll("input, select");
   inputs.forEach(function (inp) {
-    inp.addEventListener("input", function () {
+    function updateValue() {
       var raw = inp.type === "checkbox" ? inp.checked : inp.value;
       values[p.key] = coerce(p, raw);
       inputs.forEach(function (o) { if (o !== inp && o.type !== "checkbox") o.value = values[p.key]; });
       schedule();
-    });
+    }
+    inp.addEventListener("input", updateValue);
+    // Safari can report a select choice through change rather than input.
+    inp.addEventListener("change", updateValue);
   });
   return wrap;
 }
