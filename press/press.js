@@ -1,7 +1,7 @@
 // The press: controls built from config/params.json, a live preview,
 // seeds, a contact sheet, and downloads. You shouldn't need to edit this
 // file; your rules live in src/system.js and your dials in config/params.json.
-import { render, defaults, fileName, resolveMessage } from "./core.js?v=20261202b";
+import { render, defaults, fileName, resolveMessage } from "./core.js?v=20261202c";
 
 var $ = function (id) { return document.getElementById(id); };
 var config, values, seed, sheetStart = 1, timer;
@@ -60,21 +60,9 @@ function control(p) {
 function buildControls() {
   var box = $("params"); box.innerHTML = "";
   config.params.forEach(function (p) { box.appendChild(control(p)); });
-  var summary = document.createElement("p"); summary.id = "message-summary"; summary.setAttribute("aria-live", "polite"); summary.className = "reason"; box.appendChild(summary);
   updateMessageControls();
 }
-function updateMessageControls() {
-  var automatic = values.message_mode === "Generate a message";
-  var v = resolveMessage(values, seed);
-  ["meeting", "time", "route", "partners", "place"].forEach(function (key) {
-    var input = $("p-" + key);
-    if (input) { input.disabled = automatic; input.value = automatic ? v[key] : values[key]; }
-  });
-  var message = v.meeting === "Do not meet"
-    ? "Do not meet · Route: " + v.route
-    : "Meet · " + v.time + " · Route: " + v.route + " · Partners: " + v.partners + " · " + v.place;
-  if ($("message-summary")) $("message-summary").textContent = (automatic ? "Seed's message: " : "Selected message: ") + message;
-}
+function updateMessageControls() {}
 
 // ---------- render ----------
 function schedule() { clearTimeout(timer); timer = setTimeout(draw, 30); }

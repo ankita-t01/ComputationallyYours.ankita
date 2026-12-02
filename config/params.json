@@ -1,95 +1,27 @@
 {
-  "title": "Where to Look",
-  "identity": "Maya · Messenger in Verse",
+  "title": "Where Signals Flow",
+  "identity": "Maya · The Signal Press",
   "paper": {
-    "name": "A2",
-    "width": 420,
-    "height": 594,
-    "margin": 20
+    "name": "Square",
+    "width": 250,
+    "height": 250,
+    "margin": 12
   },
-  "background": "#f5ebd7",
-  "seed": 1,
+  "background": "#000000",
+  "seed": 174825,
   "params": [
     {
-      "key": "message_mode",
-      "label": "Message mode",
+      "key": "situation",
+      "label": "Situation",
       "type": "select",
       "options": [
-        "Generate a message",
-        "Choose my message"
-      ],
-      "value": "Generate a message",
-      "reason": "Generate a message lets the seed choose the signs; Choose my message uses your selections below."
-    },
-    {
-      "key": "meeting",
-      "label": "Whether to meet",
-      "type": "select",
-      "options": [
-        "Meet",
-        "Do not meet"
-      ],
-      "value": "Meet",
-      "reason": "The two large birds face each other to meet, or away for do not meet."
-    },
-    {
-      "key": "time",
-      "label": "When to meet",
-      "type": "select",
-      "options": [
-        "Morning",
-        "Midday",
-        "Evening",
-        "Night"
-      ],
-      "value": "Evening",
-      "reason": "A circle above, on or below the two lines; a crescent means night. Hidden when not meeting."
-    },
-    {
-      "key": "route",
-      "label": "Route safety",
-      "type": "select",
-      "options": [
+        "Danger",
+        "Steady",
         "Safe",
-        "Unsafe - take another route"
+        "Caution"
       ],
-      "value": "Safe",
-      "reason": "The three lines immediately below the fort are straight for safe, bumpy for unsafe."
-    },
-    {
-      "key": "partners",
-      "label": "Who brings a partner",
-      "type": "select",
-      "options": [
-        "Neither",
-        "Left person",
-        "Right person",
-        "Both"
-      ],
-      "value": "Neither",
-      "reason": "A smaller bird beside a large bird means that person brings a partner. Hidden when not meeting."
-    },
-    {
-      "key": "place",
-      "label": "Meeting place",
-      "type": "select",
-      "options": [
-        "First location",
-        "Second location"
-      ],
-      "value": "First location",
-      "reason": "A small marker on the left or right indicates an agreed place. Hidden when not meeting."
-    },
-    {
-      "key": "finish",
-      "label": "Artwork finish",
-      "type": "select",
-      "options": [
-        "Painted colour",
-        "Outline guide"
-      ],
-      "value": "Painted colour",
-      "reason": "Choose colour for a print, or an outline guide to paint by hand."
+      "value": "Danger",
+      "reason": "Red means danger, tan means steady, olive green means safe and yellow means caution."
     }
   ]
 }
