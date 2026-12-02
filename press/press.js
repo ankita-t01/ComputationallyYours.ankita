@@ -62,10 +62,11 @@ function buildControls() {
 }
 function updateMessageControls() {
   var automatic = values.message_mode === "Generate a message";
-  ["meeting", "time", "route", "partners", "place"].forEach(function (key) {
-    var input = $("p-" + key); if (input) input.disabled = automatic;
-  });
   var v = resolveMessage(values, seed);
+  ["meeting", "time", "route", "partners", "place"].forEach(function (key) {
+    var input = $("p-" + key);
+    if (input) { input.disabled = automatic; input.value = automatic ? v[key] : values[key]; }
+  });
   var message = v.meeting === "Do not meet"
     ? "Do not meet · Route: " + v.route
     : "Meet · " + v.time + " · Route: " + v.route + " · Partners: " + v.partners + " · " + v.place;
