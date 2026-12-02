@@ -2,9 +2,9 @@
 
 Day 2. One paragraph each, each tied to a real condition.
 
-## 1 · Maya, messenger in verse
+## 1 · Maya, painter of concealed signals
 
-Condition: the need to carry secrets across the political conflicts of seventeenth-century Maharashtra. Maya is a spy from Raigad who delivers coded messages through artwork and poetry. A painted detail or a carefully chosen line can carry news that would be dangerous to say aloud. Evidence to hand: miniature paintings, handwritten verses, and letters whose meanings change depending on who reads them.
+Condition: the need to communicate sensitive information discreetly, alongside the development of Indian-script computing in 1980s India. Maya is a fictional artist who makes abstract paintings to carry messages for an intended recipient at RAW. Colour suggests whether a situation is dangerous, steady, safe or calls for caution. Marks, numbers, symbols and layers of texture are influenced by a hidden message. Her work draws on abstract painting and the idea of representing text as codes. Evidence to research: early ISCII documentation, Indian computing in the 1980s and abstract art from the period.
 
 ## 2 · Reverie, collector of dreams
 
