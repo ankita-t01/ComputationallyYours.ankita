@@ -1,7 +1,7 @@
 // The press: controls built from config/params.json, a live preview,
 // seeds, a contact sheet, and downloads. You shouldn't need to edit this
 // file; your rules live in src/system.js and your dials in config/params.json.
-import { render, defaults, fileName, resolveMessage } from "./core.js";
+import { render, defaults, fileName, resolveMessage } from "./core.js?v=20261202b";
 
 var $ = function (id) { return document.getElementById(id); };
 var config, values, seed, sheetStart = 1, timer;
