@@ -1,7 +1,7 @@
 // The press: controls built from config/params.json, a live preview,
 // seeds, a contact sheet, and downloads. You shouldn't need to edit this
 // file; your rules live in src/system.js and your dials in config/params.json.
-import { render, defaults, fileName } from "./core.js";
+import { render, defaults, fileName, resolveMessage } from "./core.js";
 
 var $ = function (id) { return document.getElementById(id); };
 var config, values, seed, sheetStart = 1, timer;
@@ -57,6 +57,19 @@ function control(p) {
 function buildControls() {
   var box = $("params"); box.innerHTML = "";
   config.params.forEach(function (p) { box.appendChild(control(p)); });
+  var summary = document.createElement("p"); summary.id = "message-summary"; summary.setAttribute("aria-live", "polite"); summary.className = "reason"; box.appendChild(summary);
+  updateMessageControls();
+}
+function updateMessageControls() {
+  var automatic = values.message_mode === "Generate a message";
+  ["meeting", "time", "route", "partners", "place"].forEach(function (key) {
+    var input = $("p-" + key); if (input) input.disabled = automatic;
+  });
+  var v = resolveMessage(values, seed);
+  var message = v.meeting === "Do not meet"
+    ? "Do not meet · Route: " + v.route
+    : "Meet · " + v.time + " · Route: " + v.route + " · Partners: " + v.partners + " · " + v.place;
+  if ($("message-summary")) $("message-summary").textContent = (automatic ? "Seed's message: " : "Selected message: ") + message;
 }
 
 // ---------- render ----------
@@ -66,6 +79,7 @@ function draw() {
   try { r = render(config, values, seed); }
   catch (e) { $("stage").innerHTML = '<p class="status">The system stopped with an error: ' + e.message + "</p>"; console.error(e); return; }
   $("stage").innerHTML = r.svg;
+  updateMessageControls();
   var ms = Math.round(performance.now() - t0);
   $("status").textContent = "seed " + seed + " · " + r.count + " marks · " + r.page.width + " × " + r.page.height + " mm · " + ms + " ms";
   $("seed").value = seed;
@@ -182,3 +196,4 @@ fetch("config/params.json", { cache: "no-store" }).then(function (r) { return r.
 }).catch(function (e) {
   $("stage").innerHTML = '<p class="status">Couldn\'t load config/params.json: ' + e.message + ". If you opened index.html as a file, ask Codex to \"preview the press\" instead.</p>";
 });
+
