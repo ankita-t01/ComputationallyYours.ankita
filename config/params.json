@@ -2,9 +2,9 @@
   "title": "Where Signals Flow",
   "identity": "Maya · The Signal Press",
   "paper": {
-    "name": "Square",
-    "width": 250,
-    "height": 250,
+    "name": "A4",
+    "width": 210,
+    "height": 297,
     "margin": 12
   },
   "background": "#000000",
