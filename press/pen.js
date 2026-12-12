@@ -1,7 +1,5 @@
 // Computationally Yours · the pen
-// A tiny drawing API in millimetres that produces SVG. It runs in the
-// browser (the press) and in Node (press/render.mjs), so the same seed
-// always gives the same drawing, on screen, in a download, or on a plotter.
+// A small drawing API in millimetres that produces SVG in the browser and Node.
 
 // ---------- chance ----------
 function hashSeed(seed) {
@@ -10,8 +8,6 @@ function hashSeed(seed) {
   return h >>> 0;
 }
 
-// rng(seed) -> a random-number generator. Every random choice in your system
-// must come from this, never from Math.random(), or seeds stop working.
 export function rng(seed) {
   var a = hashSeed(seed);
   function next() {
@@ -21,36 +17,21 @@ export function rng(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
   return {
-    random: next,                                            // 0 <= x < 1
+    random: next,
     range: function (lo, hi) { return lo + (hi - lo) * next(); },
     int: function (lo, hi) { return Math.floor(lo + (hi - lo + 1) * next()); },
     pick: function (list) { return list[Math.floor(next() * list.length)]; },
     chance: function (p) { return next() < p; },
-    gauss: function (mean, sd) {                             // bell curve
+    gauss: function (mean, sd) {
       var u = 1 - next(), v = next();
       return (mean || 0) + (sd || 1) * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
     }
   };
 }
 
-// noise2D(seed) -> f(x, y) in 0..1, smooth: neighbouring points get similar values.
-export function noise2D(seed) {
-  var r = rng("noise:" + seed), N = 256, g = [];
-  for (var i = 0; i < N * N; i++) g.push(r.random());
-  function v(x, y) { return g[((y % N + N) % N) * N + ((x % N + N) % N)]; }
-  function s(t) { return t * t * (3 - 2 * t); }
-  return function (x, y) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = s(x - xi), yf = s(y - yi);
-    var a = v(xi, yi), b = v(xi + 1, yi), c = v(xi, yi + 1), d = v(xi + 1, yi + 1);
-    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
-  };
-}
-
-// ---------- drawing ----------
 function n(x) { return Math.round(x * 1000) / 1000; }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 
-// createPen(width, height) in mm. Draw with it, then call toSVG().
 export function createPen(width, height) {
   var items = [], state = { stroke: "#111110", weight: 0.35, fill: "none", layer: "ink" };
   function attrs() {
@@ -59,10 +40,10 @@ export function createPen(width, height) {
   function add(svg) { items.push({ layer: state.layer, svg: svg }); }
   return {
     width: width, height: height,
-    stroke: function (c) { state.stroke = c; return this; },     // line colour
-    weight: function (mm) { state.weight = mm; return this; },   // line width in mm (pen size)
-    fill: function (c) { state.fill = c || "none"; return this; },// plotters ignore fills
-    layer: function (name) { state.layer = name; return this; }, // one layer per pen
+    stroke: function (c) { state.stroke = c; return this; },
+    weight: function (mm) { state.weight = mm; return this; },
+    fill: function (c) { state.fill = c || "none"; return this; },
+    layer: function (name) { state.layer = name; return this; },
     line: function (x1, y1, x2, y2) { add('<line x1="' + n(x1) + '" y1="' + n(y1) + '" x2="' + n(x2) + '" y2="' + n(y2) + '" ' + attrs() + "/>"); return this; },
     polyline: function (pts, closed) {
       if (!pts || pts.length < 2) return this;
