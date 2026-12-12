@@ -1,23 +1,27 @@
 # Manifesto
 
-Days 4–5. 150 words or fewer, in the identity's voice.
+I was here before you knew how to read me.
 
-I paint what cannot be said aloud.
+I am a messenger in a world where everything is visible, but not everything is understood.
 
-A message reaches me. I break it into marks and let it disappear into the painting.
+I do not hide my messages. I hide their meaning.
 
-Red means danger. Yellow asks for caution. Tan holds steady. Green says it is safe.
+A shape is never just a shape. A colour is never a coincidence. A composition is a conversation disguised as abstraction.
 
-Lines cross. Pigment gathers and fades. Numbers and symbols appear, then blend into the surface.
-
-I don't want my paintings to announce that they carry a secret. They should still feel like artworks to someone who doesn't know the message is there.
+I use computation not to invent meaning, but to conceal it.
 
 My rules:
 
-- The background is black.
-- Colour carries the situation; the message stays hidden.
-- Every message changes the marks.
-- Every seed makes a different composition.
-- The secret never appears in plain words.
+- Every mark must carry intent.
+- Every placement must hold meaning.
+- Variation must never erase the message.
+- Nothing must reveal itself at first glance.
 
-The painting is for everyone who sees it. The message is for the person waiting for it.
+What you see is an artwork. What you discover is a message.
+
+Look closer. Read differently.
+
+Not everything meant to be seen is meant to be understood.
+
+Computationally yours,  
+Maya
