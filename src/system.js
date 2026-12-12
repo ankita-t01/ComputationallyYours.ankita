@@ -1,5 +1,5 @@
-// Maya's fictional signal: flowing geometric marks on black.
-// The message influences the pattern; this is not ISCII or a decodable cipher.
+// Maya's signal system: seeded carrier and interference marks surround
+// a fixed message encoding. The signal layer is independent of the seed.
 export function draw(pen, p, chance, page) {
   const palettes = {
     Danger: ['#f3443e','#ff7359','#c82b36','#ffa179','#e64b66','#f5c5a2'],
@@ -7,14 +7,10 @@ export function draw(pen, p, chance, page) {
     Safe: ['#BAB86C','#e1df91','#8da150','#f0e9b3','#b8cf6a','#8b9251'],
     Caution: ['#f2ca42','#ffe47c','#d49a2e','#fff0b0','#efad4e','#dfb950']
   };
-  const messages = {
-    Danger: ['DO NOT PROCEED','LEAVE THE AREA','CHANGE THE ROUTE'],
-    Steady: ['HOLD POSITION','MAINTAIN THE SIGNAL','CONTINUE AS PLANNED'],
-    Safe: ['THE ROUTE IS CLEAR','MESSAGE RECEIVED','ALL IS QUIET'],
-    Caution: ['WAIT FOR SIGNAL','MOVE WITH CARE','CHECK THE ROUTE']
-  };
+
   const situation = palettes[p.situation] ? p.situation : 'Danger';
   const colors = palettes[situation];
+  const message = Array.from(String(p.message || 'DO NOT PROCEED').normalize('NFC').toUpperCase()).slice(0, 32);
   const w = page.width - page.margin * 2, h = page.height - page.margin * 2;
   const X = x => page.margin + x * w, Y = y => page.margin + y * h;
   const color = () => chance.pick(colors);
@@ -32,7 +28,9 @@ export function draw(pen, p, chance, page) {
     } else if(type === 4) pen.circle(X(x),Y(y),sx*.3);
     else { line(x-s/2,y-s/2,x+s/2,y+s/2); line(x+s/2,y-s/2,x-s/2,y+s/2); }
   }
-  // Curving bands made from fragments rather than solid lines.
+
+  // Carrier: seed changes these fragmented, curving bands.
+  pen.layer('carrier');
   const flows = chance.int(5,8);
   for(let f=0;f<flows;f++){
     const base=chance.range(.16,.84), amp=chance.range(.06,.16);
@@ -50,30 +48,39 @@ export function draw(pen, p, chance, page) {
       }
     }
   }
-  // Short blocks of colour punctuate the currents.
+
+  // Interference: interruptions and specks make the carrier feel painted.
+  pen.layer('interference');
   for(let i=0;i<28;i++){
-    let x=chance.range(.07,.9), y=chance.range(.07,.93);
+    const x=chance.range(.07,.9), y=chance.range(.07,.93);
     pen.stroke(color()).weight(.2).fill(color())
       .rect(X(x),Y(y),chance.range(.008,.06)*w,chance.range(.004,.018)*h);
   }
-  // Message-dependent marks: no plaintext is placed in the picture.
-  const message=chance.pick(messages[situation]);
-  for(let i=0;i<message.length;i++){
-    const b=message.charCodeAt(i), x=.08+((i*67+(b%16)*33)%840)/1000;
-    const y=.08+((i*89+Math.floor(b/16)*43)%840)/1000;
-    mark(x,y,.008+(b%5)*.001,b%6,colors[b%colors.length]);
-    // Binary fragments rendered as short strokes and open circles.
-    for(let bit=0;bit<4;bit++){
-      const xx=x+.009+bit*.004;
-      pen.stroke(colors[(b+2)%colors.length]).weight(.25).fill('none');
-      if(b & (1<<bit)) line(xx,y-.003,xx,y+.003);
-      else pen.circle(X(xx),Y(y),w*.0015);
-    }
-  }
-  // Sparse specks add texture without filling the black space.
   for(let i=0;i<220;i++){
     pen.stroke(color()).weight(.14).fill('none');
     const x=chance.range(.04,.96),y=chance.range(.04,.96);
     line(x,y,x+.001,y+.001);
   }
+
+  // Signal: each character is a 21-bit code point. Its position is fixed,
+  // so new seeds vary the painting without changing the encoded message.
+  pen.layer('signal');
+  const cell = message.length ? .84 / message.length : .84;
+  message.forEach((character, i) => {
+    const code = character.codePointAt(0);
+    const x = .08 + i * cell;
+    const t = (i + .5) / message.length;
+    const y = .18 + t * .64 + Math.sin(i * 1.7) * .025;
+    const glyphSize = Math.min(.012, cell * .65);
+    const glyphColor = colors[(code + i) % colors.length];
+    mark(x + cell * .48, y, glyphSize, (code + i) % 6, glyphColor);
+
+    const bitStep = cell / 22;
+    for(let bit=0;bit<21;bit++){
+      const xx = x + bitStep * (bit + 1);
+      pen.stroke(colors[(code + bit + i) % colors.length]).weight(.25).fill('none');
+      if(code & (1 << bit)) line(xx,y-.003,xx,y+.003);
+      else pen.circle(X(xx),Y(y),w*.0012);
+    }
+  });
 }
