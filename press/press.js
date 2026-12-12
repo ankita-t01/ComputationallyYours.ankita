@@ -198,7 +198,11 @@ function about() {
 
 // ---------- tabs ----------
 function tab(name) {
-  document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false"); });
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    var selected = b.dataset.tab === name;
+    b.setAttribute("aria-selected", selected ? "true" : "false");
+    b.tabIndex = selected ? 0 : -1;
+  });
   ["press", "sheet", "about"].forEach(function (t) { $("tab-" + t).hidden = t !== name; });
   if (name === "sheet") sheet();
   if (name === "about") about();
@@ -232,7 +236,20 @@ fetch("config/params.json", { cache: "no-store" }).then(function (r) { return r.
   $("sheet-prev").addEventListener("click", function () { sheetStart = Math.max(1, sheetStart - 20); sheet(); });
   $("sheet-next").addEventListener("click", function () { sheetStart += 20; sheet(); });
   document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
+  tab("press");
   document.addEventListener("keydown", function (e) {
+    var tabs = Array.from(document.querySelectorAll(".tabs [role=tab]"));
+    var activeTab = e.target.closest && e.target.closest(".tabs [role=tab]");
+    if (activeTab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+      var index = tabs.indexOf(activeTab);
+      if (e.key === "Home") index = 0;
+      else if (e.key === "End") index = tabs.length - 1;
+      else index = (index + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      tab(tabs[index].dataset.tab);
+      tabs[index].focus();
+      return;
+    }
     if (e.target.matches("input, select, textarea")) return;
     if (e.key === "ArrowRight") $("seed-next").click();
     if (e.key === "ArrowLeft") $("seed-prev").click();
