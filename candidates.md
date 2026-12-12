@@ -4,7 +4,7 @@ Day 2. One paragraph each, each tied to a real condition.
 
 ## 1 · Maya, painter of concealed signals
 
-Condition: the need to communicate sensitive information discreetly, alongside the development of Indian-script computing in 1980s India. Maya is a fictional artist who makes abstract paintings to carry messages for an intended recipient at RAW. Colour suggests whether a situation is dangerous, steady, safe or calls for caution. Marks, numbers, symbols and layers of texture are influenced by a hidden message. Her work draws on abstract painting and the idea of representing text as codes. Evidence to research: early ISCII documentation, Indian computing in the 1980s and abstract art from the period.
+Condition: the difference between information that is visible and meaning that is understood. Maya is a contemporary secret messenger who uses generative abstract artworks to carry coded information to an intended recipient. Color suggests a situation, while marks, symbols, and placement carry the message. Evidence to research: contemporary generative art, visual communication, and ways an intended recipient can recover encoded information.
 
 ## 2 · Reverie, collector of dreams
 
