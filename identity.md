@@ -4,23 +4,23 @@ Day 3. Filled in from the identity worksheet.
 
 ## A · The condition
 
-**The condition.** In late-1980s India, people were developing ways to represent Indian scripts on computers. I am interested in how information can change form and still carry meaning. Maya's work starts with the need to pass sensitive information discreetly and asks whether an abstract painting could hold a message without showing it in plain words.
+**The condition.** Maya responds to the difference between information that is visible and meaning that is understood. She is a contemporary secret messenger who uses generative abstract artworks to carry coded information without presenting it as plain text.
 
-**Who lives inside it.** Maya, the contacts who give her information, and the intended recipient at RAW. Someone else might see the painting as it passes between them, but they would not necessarily know that it carries a message.
+**Who lives inside it.** Maya, the people who entrust her with information, and an intended recipient who knows how to read the visual key. Other viewers may see the artwork without recognizing the message.
 
 **Three pieces of evidence.**
 
-- ISCII is a character encoding for Indian scripts. It was developed during 1986–88 and adopted as a standard in 1991. ([C-DAC, ISCII](https://cdac.gov.in/index.aspx?id=print_page&print=mc_s_iscii))
+- ISCII is a historical reference for representing scripts through encoding. It is not Maya's setting, code, or method. ([C-DAC, ISCII](https://cdac.gov.in/index.aspx?id=print_page&print=mc_s_iscii))
 - [FOLIO by Matt DesLauriers](https://verse.works/series/folio-by-matt-deslauriers) is a generative drawing system inspired by visual poetry and early computer art. It helps me think about how rules and language can lead to different visual outputs, although it was made much later than Maya's time.
 - My visual references include layered geometric marks, dense parallel lines and a textured artwork with vertical trails on black. These help me explore how the work can feel like a painting while containing coded fragments.
 
-Maya, her relationship with RAW and her method are fictional. ISCII is a way to encode text, not a secret cipher. I am using it as an inspiration for her imagined system, not claiming that she uses a real historical RAW method.
+Maya and her message-passing practice are fictional. The artwork's encoding is a contemporary design system; it does not claim to represent a documented historical method.
 
 ## B · The displacement
 
 **Coordinates moved:** time, role and practice.
 
-**Where she stands.** Maya is an artist in India in the late 1980s. In my fictional story, she makes abstract paintings that carry sensitive messages for an intended recipient at RAW.
+**Where she stands.** Maya is a contemporary artist and secret messenger. In this fictional story, she makes abstract paintings that carry coded information to an intended recipient.
 
 **What can be seen from there.** The same painting can be seen by different people in different ways. A viewer might notice colour, texture and marks. A recipient who knows the agreed system would look for information within those marks.
 
@@ -28,17 +28,17 @@ Maya, her relationship with RAW and her method are fictional. ISCII is a way to 
 
 **Name, and why.** Maya. I chose the name because its association with illusion feels right for someone whose artwork has a meaning beneath what is immediately visible.
 
-**Origin.** Maya is an Indian artist working in the late 1980s. I still need to develop where she grew up and how she became connected to her contacts, without presenting that imagined story as fact.
+**Origin.** Maya is a contemporary identity. Her location and personal history are intentionally unspecified in this project.
 
 **Practice.** Maya begins with a short message and uses a set of rules to influence the marks in an abstract painting. She chooses a colour family for the situation, then builds layers of paint-like texture, lines and small fragments of numbers and symbols.
 
-**Tools and materials.** Brushes, pigments, paper and notes for her imagined practice; a computer and generative code for my present-day interpretation of her work. I still need to research what tools would have been available to her at the time.
+**Tools and materials.** The artwork is made with generative code and a computer, then exported as SVG or PNG. Maya's messenger practice is fictional; the system does not claim to document a historical tool or method.
 
 **Lineage to research.**
 
-- ISCII and Indian-script computing in the 1980s.
-- Indian abstract painting and experimental print or computer art.
-- How artists have used text, marks and systems in abstract work.
+- Contemporary generative art and abstract systems.
+- Ways color, marks, symbols, and placement can carry coded information.
+- How a recipient can recover a message while the artwork remains visually abstract.
 
 ## D · Attention
 
@@ -46,7 +46,7 @@ Maya, her relationship with RAW and her method are fictional. ISCII is a way to 
 
 **What she refuses.** Figures, landscapes or literal spy imagery. A message written out plainly. A painting that looks only like a screen full of code. Symbols added without a reason.
 
-**What she would build.** A series of abstract paintings with black backgrounds and layered textures. Vertical trails, horizontal and parallel lines, and small fragments such as 1010 or ^)(>? can appear within each work. Each seed changes the composition.
+**What she would build.** A series of abstract compositions on black, with a stable coded signal surrounded by seeded carrier and interference marks. Each seed changes the carrier while preserving the message.
 
 ## E · Beliefs and rules
 
@@ -70,7 +70,7 @@ Different seeds should produce different compositions. The current prototype use
 
 **Where we differ.** Maya is a fictional artist working with sensitive information in the 1980s. I am a student designing her practice from the present. My prototype is a creative exploration, while the responsibility in her story is imagined to be much more serious.
 
-**What has to be found out.** More about ISCII's development, the materials and technologies available to artists in India in the 1980s, and how to build a clear encoding and decoding system without making the artwork too literal.
+**What has to be found out.** More about visual communication and how to make the codebook easy for an intended recipient to use while keeping the message unobtrusive.
 
 ## G · Pair interview
 
@@ -85,7 +85,7 @@ The five computational metaphors, the one kept, and what the agent got wrong are
 ## Tests of substance
 
 - [ ] It answers to a real condition I can point to with evidence. *I have a starting source for ISCII, but need more research about the period and context.*
-- [ ] Someone familiar with Indian computing and art of the 1980s could encounter it without feeling that the setting has been treated carelessly.
+- [ ] Someone familiar with contemporary generative art and visual communication could encounter it without feeling that the coding system has been presented as a real-world historical cipher.
 - [x] Its position shows something I could not see from my own: how an abstract artwork might carry information for a specific person.
 - [x] Its name is a name.
 - [x] It is not me with a new name, and I can say where we differ.
