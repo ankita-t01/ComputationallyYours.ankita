@@ -1,6 +1,6 @@
 // The press engine turns configuration, values and a seed into SVG.
 import { createPen, rng } from "./pen.js";
-import { draw } from "../src/system.js?v=20261202c";
+import { draw } from "../src/system.js?v=20261213a";
 
 export function defaults(config) {
   var v = {};
@@ -21,14 +21,12 @@ export function render(config, values, seed) {
   var title = (config.identity ? config.identity + " · " : "") + (config.title || "") + " · seed " + seed;
   return {
     svg: pen.toSVG({ background: config.background, title: title }),
-    plotSVG: pen.toSVG({ title: title }),
     count: pen.count(),
     page: pg
   };
 }
 
-// Filenames include situation and a non-reversible short message fingerprint,
-// so two messages for the same seed do not overwrite each other or expose text.
+// Filenames include situation and a short message fingerprint without exposing text.
 function fingerprint(text) {
   var h = 2166136261;
   String(text || "").normalize("NFC").toUpperCase().split("").forEach(function (c) {
