@@ -2,9 +2,9 @@
   "title": "Where Signals Flow",
   "identity": "Maya · The Signal Press",
   "paper": {
-    "name": "A4",
-    "width": 210,
-    "height": 297,
+    "name": "44 × 44 in",
+    "width": 1117.6,
+    "height": 1117.6,
     "margin": 12
   },
   "background": "#000000",
@@ -21,7 +21,15 @@
         "Caution"
       ],
       "value": "Danger",
-      "reason": "Red means danger, tan means steady, olive green means safe and yellow means caution."
+      "reason": "The palette marks the situation; the signal marks carry the message."
+    },
+    {
+      "key": "message",
+      "label": "Message",
+      "type": "text",
+      "value": "DO NOT PROCEED",
+      "maxLength": 32,
+      "reason": "The message is encoded in a fixed, seed-independent sequence of marks."
     }
   ]
 }
