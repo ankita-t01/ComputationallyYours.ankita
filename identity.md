@@ -11,7 +11,7 @@ Day 3. Filled in from the identity worksheet.
 **Three pieces of evidence.**
 
 - ISCII is a historical reference for representing scripts through encoding. It is not Maya's setting, code, or method. ([C-DAC, ISCII](https://cdac.gov.in/index.aspx?id=print_page&print=mc_s_iscii))
-- [FOLIO by Matt DesLauriers](https://verse.works/series/folio-by-matt-deslauriers) is a generative drawing system inspired by visual poetry and early computer art. It helps me think about how rules and language can lead to different visual outputs, although it was made much later than Maya's time.
+- [FOLIO by Matt DesLauriers](https://verse.works/series/folio-by-matt-deslauriers) is a generative drawing system inspired by visual poetry and early computer art. It helps me think about how rules and language can lead to different visual outputs.
 - My visual references include layered geometric marks, dense parallel lines and a textured artwork with vertical trails on black. These help me explore how the work can feel like a painting while containing coded fragments.
 
 Maya and her message-passing practice are fictional. The artwork's encoding is a contemporary design system; it does not claim to represent a documented historical method.
