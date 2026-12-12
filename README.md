@@ -1,15 +1,14 @@
-# [Identity name]
+# Maya · The Signal Press
 
-*[One sentence: who the identity is and the condition it answers to.]*
+A contemporary secret messenger uses generative abstract artworks to carry coded information. The work combines color, marks, placement, and seeded variation.
 
-Made by [your name] in Computationally Yours: Out of One's Place,
-Srishti Manipal Institute, Interim 2026.
+Made for *Computationally Yours: Out of One's Place*, Srishti Manipal Institute, Interim 2026.
 
-**The press:** https://[username].github.io/[repository]/ — set the dials, choose a seed, download.
+**The press:** https://ankita-t01.github.io/ComputationallyYours.ankita/
 
 ## The work
 
-[Two or three sentences on what the system makes and the artefact in the exhibition.]
+The press turns a situation and a short message into an abstract composition. Each character is represented by a stable sequence of marks, while the seed changes the surrounding carrier and interference patterns. A recipient who knows the visual key can read the message from the signal layer.
 
 ## Manifesto
 
@@ -17,22 +16,32 @@ See [manifesto.md](manifesto.md).
 
 ## How the system works
 
-[Three to five plain sentences. The full account is in [process.md](process.md).]
+The settings are in `config/params.json`. `src/system.js` draws the artwork in millimetres using the seeded random generator in `press/pen.js`. The message marks do not depend on the seed, so changing seeds varies the composition without changing the encoded text. The codebook and drawing rules are described in [system.md](system.md) and [process.md](process.md).
 
 ## Parameters
 
 | Parameter | What it controls | Range | The identity's reason |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| Situation | Selects the color family | Danger, Steady, Safe, Caution | Color signals the situation |
+| Message | Text encoded into signal marks | Up to 32 Unicode code points | The marks carry information without printing plain text |
+| Seed | Changes carrier and interference marks | Any entered seed | Reproduce a composition or explore a variation |
 
 ## Run it
 
-Open the press link above. To work on it locally, ask Codex to "preview".
-The rules are in `src/system.js`; the dials are in `config/params.json`.
+Open the press link above. For local development, serve this folder over HTTP and open `index.html`; browser modules and configuration are loaded with `fetch`.
+
+To render the default message and situation for seeds 1–20, run:
+
+```sh
+node press/render.mjs 1-20
+```
+
+The batch renderer writes SVG files to `outputs/digital/`. The web press exports SVG at the configured page size and PNG at the selected PPI. The current page is 44 × 44 inches; at 300 PPI the PNG is 13,200 × 13,200 pixels. Use the SVG as the preferred large-format print master. Large PNG exports depend on available browser memory and canvas limits.
 
 ## Files
 
-- identity.md, manifesto.md, references.md: the identity
-- system.md, process.md: the system
-- log.md, authorship.md: the record of the month
-- outputs/: what the system made
+- `manifesto.md`, `identity.md`, `references.md`: identity and research
+- `config/params.json`, `src/system.js`: artwork inputs and drawing rules
+- `press/`: interface, SVG engine and batch renderer
+- `system.md`, `process.md`: encoding key and system explanation
+- `outputs/`: exported digital and production artworks
