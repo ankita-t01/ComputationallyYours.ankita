@@ -29,3 +29,5 @@ Not everyone can read.
 
 Computationally yours,  
 **MAYA**
+
+*A contemporary secret messenger who communicates coded messages through generative abstract art.*
