@@ -1,27 +1,41 @@
 # Manifesto
 
-I was here before you knew how to read me.
+A message need not be written in words  
+to be understood.
 
-I am a messenger in a world where everything is visible, but not everything is understood.
+I work in the space between  
+what is seen and what is known,  
+where information takes an unfamiliar form.
 
-I do not hide my messages. I hide their meaning.
+Colour speaks of circumstance.  
+Geometry gives information a form.  
+Computation allows a single language  
+to take on many appearances.
 
-A shape is never just a shape. A colour is never a coincidence. A composition is a conversation disguised as abstraction.
+Through repetition, rhythm and variation,  
+I construct compositions that carry information  
+without immediately revealing their purpose.
 
-I use computation not to invent meaning, but to conceal it.
-
-My rules:
+I work by four rules:
 
 - Every mark must carry intent.
 - Every placement must hold meaning.
 - Variation must never erase the message.
 - Nothing must reveal itself at first glance.
 
-What you see is an artwork. What you discover is a message.
+To one, a composition.  
+To another, a confidential transmission.
 
-Look closer. Read differently.
+I do not conceal the artwork,  
+only the information it carries.
 
-Not everything meant to be seen is meant to be understood.
+Each composition invites curiosity,  
+allowing meaning to emerge through interaction.
+
+The act of looking belongs to everyone.  
+The act of decoding reveals another meaning.
 
 Computationally yours,  
-Maya
+**MAYA**
+
+*Contemporary secret messenger communicating through generative art.*
